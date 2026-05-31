@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+:root{
+    --bg:#ffffff;
+    --text:#333333;
+    --primary:#4f46e5;
+    --card:#f4f4f4;
+}
+
+.dark-mode{
+    --bg:#1e1e1e;
+    --text:#ffffff;
+    --primary:#818cf8;
+    --card:#2d2d2d;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+
+/* Header */
+header{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:2rem 1rem;
+}
+
+header h1{
+    margin-bottom:10px;
+}
+
+.theme-btn{
+    margin-top:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Navigation using Flexbox */
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    list-style:none;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* Main Layout using CSS Grid */
+main{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:20px;
+}
+
+section{
+    background:var(--card);
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Projects Grid */
+.project-container{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+    margin-top:15px;
+}
+
+.project-card{
+    background:white;
+    padding:15px;
+    border-radius:8px;
+}
+
+.dark-mode .project-card{
+    background:#444;
+}
+
+/* Skills Flexbox */
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.skill{
+    background:var(--primary);
+    color:white;
+    padding:8px 12px;
+    border-radius:20px;
+}
+
+/* Contact */
+.contact p{
+    margin:8px 0;
+}
+
+/* Footer */
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+/* Tablet View */
+@media (min-width:768px){
+
+    main{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .project-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* Desktop View */
+@media (min-width:1024px){
+
+    main{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .project-container{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .about{
+        grid-column:span 3;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Riya Shaik</h1>
+    <p>Aspiring Web Developer</p>
+
+    <button id="themeBtn" class="theme-btn">
+        Toggle Light/Dark Mode
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+        Hello! I am a beginner web developer who is passionate about
+        creating responsive and user-friendly websites. I am currently
+        learning HTML, CSS, JavaScript and exploring modern web technologies.
+    </p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+
+    <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Responsive Design</span>
+        <span class="skill">GitHub</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>A personal portfolio website showcasing my skills and projects.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Community Service Platform</h3>
+            <p>A platform that helps people discover government schemes and opportunities.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Student Dashboard</h3>
+            <p>A simple dashboard for students to manage tasks and resources.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+
+    <p>Email: riya@example.com</p>
+    <p>LinkedIn: linkedin.com/in/riya</p>
+    <p>GitHub: github.com/riya</p>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Riya Shaik. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("themeBtn").addEventListener("click", function(){
+    document.body.classList.toggle("dark-mode");
+});
+</script>
+
+</body>
+</html>
